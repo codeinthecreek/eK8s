@@ -1070,3 +1070,10 @@ max. Earlier entries are not backfilled.
 - Reason: the repo goes public and needs a licence; the vendored manifests are not ours to relicense.
 - Reverse: replace LICENSE; the vendored files stay with their manifests.
 - Origin: owner
+
+## 2026-12-01 · PR #86 (inferred) · go1.26.11 pins, then the CI workflow is disabled in GitHub
+- Decision: go.mod's toolchain line and both setup-go pins move to 1.26.11 (GO-2026-6859, net/http, failed the weekly govulncheck run from 2026-11-16); after merge, ci.yml is disabled with `gh workflow disable ci.yml`. The file stays.
+- Rejected: keep the weekly run (each new Go advisory fails it and needs a bump PR on a shelved project); delete ci.yml or drop its schedule (a commit to reverse, and the file documents how the repo was checked).
+- Reason: the project is shelved and public; main ends on a Go patch with no known affecting advisory, and no recurring run fails.
+- Reverse: `gh workflow enable ci.yml`; bump the three pins for any Go security patch released since.
+- Origin: owner (disable), Code (pins)

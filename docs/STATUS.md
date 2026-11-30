@@ -5,6 +5,7 @@ PR); the repo is public. Lines marked *(inferred)* were not
 checked against the tree.
 
 ## Now
+- #86 (inferred): Go toolchain pins 1.26.10 -> 1.26.11 for GO-2026-6859 (net/http), which failed the weekly govulncheck run from 2026-11-16; after merge the CI workflow is disabled in GitHub (gh workflow disable ci.yml), since the project is shelved; docs/decisions.md entry.
 
 ## Next
 - No development scheduled. The open backlog is docs/AFTER-FIRST-RUN.md.
