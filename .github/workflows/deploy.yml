@@ -69,7 +69,7 @@ jobs:
       # Same pin as ci.yml (see the comment there).
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.26.10'
+          go-version: '1.26.11'
       # The diag's pure helpers (stop rule, verdict, drop counting); no cluster.
       - run: deploy/diag/stage5-runs_test.sh
       - name: Install kind and kubectl (checksum-verified)
